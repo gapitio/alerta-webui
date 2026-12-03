@@ -64,7 +64,8 @@ $severity-color: #1d2939;
   opacity: 1 !important;
 }
 
-.v-theme--gapitDark .dialog-card {
+.v-theme--gapitDark .dialog-card,
+.v-theme--gapitDark .header.sticky {
   background-color: $surface-secondary-alt !important;
 }
 

@@ -177,6 +177,7 @@ export interface State {
   historyEnvironments: EnvironmentsCount
   services: Service[]
   tags: Tag[]
+  attributes: string[]
 
   alert: Alert | null
   notes: Note[]
@@ -207,6 +208,7 @@ export type Mutations<S = State> = {
   SET_ALERT(state: S, alert: Alert): void
   SET_NOTES(state: S, notes: Note[]): void
   SET_ENVIRONMENTS(state: S, environments: Environment[]): void
+  SET_ATTRIBUTES(state: S, attributes: string[]): void
   SET_SERVICES(state: S, services: Service[]): void
   SET_TAGS(state: S, tags: Tag[]): void
   SET_SETTING<T extends keyof S>(state: S, {s, v}: {s: T; v: S[T]}): void
@@ -222,6 +224,7 @@ type AugmentedActionContext = ActionContext<Mutations, Actions, State>
 export type Actions<S = State> = {
   getAlerts({rootGetters, commit, state, getters}: AugmentedActionContext): Promise<Alert[]>
   getAlertHistory({commit, state}: AugmentedActionContext): Promise<History[]>
+  getAlertsAttributes({commit}: AugmentedActionContext): Promise<string[]>
   getAlertHistoryCount({commit}: AugmentedActionContext): void
   setHistoryFilter({commit}: AugmentedActionContext, filter: Partial<Filter>): void
   updateQuery({commit}: AugmentedActionContext, query: Query): void

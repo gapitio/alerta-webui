@@ -1,5 +1,5 @@
 <template>
-  <v-card-text style="overflow-x: hidden">
+  <v-card-text style="overflow-x: clip">
     <v-row>
       <v-col cols="12">
         <g-select
@@ -89,8 +89,19 @@
       <v-col cols="12" class="pb-0">
         <g-combobox v-model="model.filter.value" show-header show-details :label="t('Value')" clearable multiple />
       </v-col>
-      <v-col v-for="col in columns" :key="col" cols="12" class="pb-0">
-        <g-combobox v-model="model.filter[col]" show-header show-details :label="col" clearable multiple />
+      <v-col cols="12" class="header sticky" v-if="attributes.length > 0">
+        {{ t('Attributes') }}
+        <v-divider />
+      </v-col>
+      <v-col v-for="col in attributes" :key="col" cols="12" class="pb-0">
+        <g-combobox
+          v-model="model.filter[`attributes.${col}`]"
+          show-header
+          show-details
+          :label="col"
+          clearable
+          multiple
+        />
       </v-col>
     </v-row>
   </v-card-text>
@@ -173,45 +184,12 @@ const filterDateRange = computed({
   }
 })
 
-const knownCols = [
-  'id',
-  'resource',
-  'event',
-  'environment',
-  'severity',
-  'correlate',
-  'status',
-  'service',
-  'group',
-  'value',
-  'text',
-  'tag',
-  'tags',
-  'customTags',
-  'attributes',
-  'origin',
-  'type',
-  'createTime',
-  'timeout',
-  'rawData',
-  'customer',
-  'duplicateCount',
-  'repeat',
-  'previousSeverity',
-  'trendIndication',
-  'receiveTime',
-  'lastReceiveId',
-  'lastReceiveTime',
-  'updateTime',
-  'note'
-]
-
-const columns = computed(() =>
-  store.getters
-    .getConfig('columns')
-    .filter(c => !knownCols.includes(c))
-    .map(a => 'attributes.' + a)
-)
+const attributes = computed(() => {
+  const inFilter = Object.entries(model.value.filter)
+    .filter(([key]) => key.startsWith('attributes.'))
+    .map(([key]) => key.slice('attributes.'.length))
+  return [...new Set([...store.state.alerts.attributes, ...inFilter])].sort()
+})
 
 const assignFilterDateRange = () => {
   const fDateRange = model.value.filter.dateRange
@@ -234,6 +212,8 @@ const assignFilterDateRange = () => {
     }
   }
 }
+
+store.dispatch('alerts/getAlertsAttributes')
 
 defineExpose({reset: () => (filterDateRange.value = 'latest')})
 assignFilterDateRange()

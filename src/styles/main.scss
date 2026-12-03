@@ -20,6 +20,16 @@ h1 {
   font-weight: 500;
 }
 
+.header.sticky {
+  position: sticky;
+  top: 0px;
+  z-index: 1;
+}
+
+.v-dialog .header.sticky {
+  top: -16px;
+}
+
 .table.scrollbar-offset .v-table__wrapper {
   padding-right: 20px !important;
 }

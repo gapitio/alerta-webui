@@ -53,6 +53,9 @@ export default {
     }
     return await api.get('/alerts', config)
   },
+  getAlertsAttributes() {
+    return api.get('/alerts/attributes')
+  },
   getAlertHistory(query: object) {
     const config = {
       params: query

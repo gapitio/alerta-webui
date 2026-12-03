@@ -63,7 +63,8 @@ $severity-color: #f2f4f7;
   opacity: 1 !important;
 }
 
-.v-theme--gapitLight .dialog-card {
+.v-theme--gapitLight .dialog-card,
+.v-theme--gapitLight .header.sticky {
   background-color: $surface-secondary-alt !important;
 }
 
