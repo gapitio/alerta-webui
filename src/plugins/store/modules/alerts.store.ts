@@ -20,6 +20,7 @@ const state: State = {
   historyEnvironments: {},
   services: [],
   tags: [],
+  attributes: [],
 
   alert: null,
   notes: [],
@@ -96,6 +97,9 @@ const mutations: Mutations = {
   },
   SET_ALERT(state, alert) {
     state.alert = alert
+  },
+  SET_ATTRIBUTES(state, attributes) {
+    state.attributes = attributes
   },
   SET_NOTES(state, notes) {
     state.notes = notes
@@ -240,6 +244,11 @@ const actions: Actions & ActionTree<State, RootState> = {
     const {history, total} = await AlertsApi.getAlertHistory(params)
     commit('SET_HISTORY', [history, total])
     return history
+  },
+  async getAlertsAttributes({commit}) {
+    const {attributes} = await AlertsApi.getAlertsAttributes()
+    commit('SET_ATTRIBUTES', attributes)
+    return attributes
   },
   getAlertHistoryCount({commit}) {
     return AlertsApi.getAlertHistoryCount().then(({environments, total}) =>
